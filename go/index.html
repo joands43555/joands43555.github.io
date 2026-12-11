@@ -25,6 +25,18 @@
   }
   a.btn:active { transform: scale(.98); }
   .error { color: #ff7b7b; }
+  details {
+    margin-top: 28px; text-align: left; background: #17171d;
+    border: 1px solid #2a2a33; border-radius: 14px; padding: 4px 16px;
+  }
+  summary { cursor: pointer; padding: 14px 0; font-weight: 700; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▶  "; color: #ff9d00; }
+  details[open] summary::before { content: "▼  "; }
+  video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; display: block; margin: 4px 0 14px; }
+  ol { margin: 0 0 16px; padding-left: 20px; color: #c9c9d3; line-height: 1.6; font-size: .95rem; }
+  ol b { color: #fff; }
+  .aviso { color: #ff9d9d; font-size: .9rem; margin: 0 0 12px; }
 </style>
 </head>
 <body>
@@ -32,6 +44,23 @@
   <h1>Tu contenido está listo</h1>
   <p id="msg">Toca el botón para continuar.</p>
   <div id="slot"></div>
+
+  <details>
+    <summary>¿Cómo veo el contenido? Mira el tutorial</summary>
+    <video controls playsinline preload="metadata">
+      <source src="tutorial.mp4" type="video/mp4">
+      <source src="tutorial.webm" type="video/webm">
+      Tu navegador no puede reproducir el video. Sigue los pasos de abajo.
+    </video>
+    <p class="aviso">⚠️ Elige siempre <b>“Watch Ads”</b>. No elijas la prueba gratis ni un plan de pago.</p>
+    <ol>
+      <li>Toca <b>“Ver contenido”</b>.</li>
+      <li>En Linkvertise toca <b>“Get access”</b>. Si sale un anuncio grande, espera y toca <b>“Close”</b>.</li>
+      <li>Elige <b>“Watch Ads · 3 Ads”</b> y toca <b>“Continue”</b>.</li>
+      <li>En cada anuncio (1/3, 2/3 y 3/3) espera unos 15 segundos y toca <b>“Skip Ad”</b>. No instales nada.</li>
+      <li>Toca <b>“Open here”</b>. Se abrirá Telegram: toca <b>“Iniciar / Start”</b>.</li>
+    </ol>
+  </details>
 </main>
 
 <script>
