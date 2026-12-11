@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu contenido está listo</title>
+<!-- Linkvertise Fullscript (cuenta Firepremiun, ID 482167) -->
+<script src="https://publisher.linkvertise.com/cdn/linkvertise.js"></script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #0e0e12; color: #f2f2f5;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { width: min(92vw, 420px); text-align: center; padding: 32px 24px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  p { margin: 0 0 28px; color: #a6a6b3; line-height: 1.5; }
+  a.btn {
+    display: block; padding: 16px 20px; border-radius: 14px;
+    background: #ff9d00; color: #111; font-weight: 700; font-size: 1.1rem;
+    text-decoration: none;
+  }
+  a.btn:active { transform: scale(.98); }
+  .error { color: #ff7b7b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tu contenido está listo</h1>
+  <p id="msg">Toca el botón para continuar.</p>
+  <div id="slot"></div>
+</main>
+
+<script>
+  // El destino llega en la dirección: ?u=<enlace en base64 url-safe>
+  // Solo se aceptan enlaces de Telegram, para que esta página no sirva de redirección a otros sitios.
+  (function () {
+    var slot = document.getElementById("slot");
+    var msg = document.getElementById("msg");
+
+    function fail(text) {
+      msg.textContent = text;
+      msg.className = "error";
+    }
+
+    try {
+      var raw = new URLSearchParams(location.search).get("u");
+      if (!raw) return fail("Enlace incompleto.");
+      var b64 = raw.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var target = new URL(decodeURIComponent(escape(atob(b64))));
+      var okHost = target.hostname === "t.me" || target.hostname === "telegram.me";
+      if (target.protocol !== "https:" || !okHost) return fail("Enlace no válido.");
+
+      var a = document.createElement("a");
+      a.className = "btn";
+      a.href = target.href;
+      a.rel = "noopener";
+      a.textContent = "Ver contenido";
+      slot.appendChild(a);
+    } catch (e) {
+      fail("Enlace no válido.");
+    }
+  })();
+
+  // Se activa DESPUÉS de crear el botón, para que Linkvertise lo detecte.
+  // whitelist: solo se monetizan enlaces de t.me.
+  linkvertise(482167, { whitelist: ["t.me"], blacklist: [] });
+</script>
+</body>
+</html>
